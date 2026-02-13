@@ -11,7 +11,7 @@ export const IssueSchema = z.object({
     body: z.string().describe("Markdown content for the issue body, including context and acceptance criteria"),
     labels: z.array(z.string()).describe("Relevant GitHub labels (e.g., bug, feature, documentation)"),
     priority: z.enum(["P0", "P1", "P2"]).describe("Priority level from P0 (critical) to P2 (low)"),
-    assignees: z.array(z.string()).optional().describe("GitHub usernames to assign to the issue"),
+    assignees: z.array(z.string()).describe("GitHub usernames to assign to the issue, or an empty array if none"),
 });
 
 export type GeneratedIssue = z.infer<typeof IssueSchema>;
